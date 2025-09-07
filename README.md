@@ -6,14 +6,13 @@ Fusion and astrophysical plasmas are commonly simulated using kinetic codes such
 
 * Spatial domain is represented with cells.
 * Each cell contains a velocity distribution function (VDF) calculated using the algorithm from Izacard2016, outlined below:
-** The VDF is represented by a set of fluid hidden variables: density, velocity, temperature, kinetic flux, central flow, width of heat spread.
-** The fluid moments are calculated from a polynomial relationship to the hidden variables.
-** Spatial derivatives of the fluid moments (dM/dx) and the hidden variables (du/dx) are computed using a finite difference method
-** Matrix B, relating the dM/dx to du/dx is computed using standard linear algebra techniques.
-** Matrix B is then inverted using either eigendecomposition or Gaussian elimination.
-** Matrix B^-1 can then be used to calculate du/dt from dM/dt.
-** The hidden variables are then updated by solving the PDE of du/dt.
-
+  * The VDF is represented by a set of fluid hidden variables: density, velocity, temperature, kinetic flux, central flow, width of heat spread.
+  * The fluid moments are calculated from a polynomial relationship to the hidden variables.
+  * Spatial derivatives of the fluid moments (dM/dx) and the hidden variables (du/dx) are computed using a finite difference method
+  * Matrix B, relating the dM/dx to du/dx is computed using standard linear algebra techniques.
+  * Matrix B is then inverted using either eigendecomposition or Gaussian elimination.
+  * Matrix B^-1 can then be used to calculate du/dt from dM/dt.
+  * The hidden variables are then updated by solving the PDE of du/dt.
 * This fluid code will be parallelized using spatial decomposition, where groups of spatial cells are simulated in parallel on a GPU. The code will be written in C++ using the Kokkos parallelization framework.
 
 ## Expected results
